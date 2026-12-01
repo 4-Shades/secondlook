@@ -58,6 +58,11 @@ def current_role() -> str:
     return "Manager" if st.session_state.get("manager") else "Loan officer"
 
 
+def is_manager() -> bool:
+    """AI cost and token figures are shown in the manager view only."""
+    return current_role() == "Manager"
+
+
 def is_night() -> bool:
     return bool(st.session_state.get("night"))
 

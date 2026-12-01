@@ -132,7 +132,7 @@ streamlit run app/Home.py
 
 Two toggles sit at the top right of every page:
 
-- **Manager view.** Off (the default) is the **loan officer** view: Home, Applicant Review and the AI Analyst. On adds the Portfolio Dashboard and the Model Card. Pages outside a view can't be opened by URL either. It's a demo switch, not a login: anyone can turn it on.
+- **Manager view.** Off (the default) is the **loan officer** view: Home, Applicant Review and the AI Analyst. On adds the Portfolio Dashboard and the Model Card (the data behind the model, its sources and the fairness audit) and shows what the AI costs: tokens and dollars per letter, audit and AI Analyst answer. The split is for data compliance: officers get the answers they need without the underlying data and usage figures. Pages outside a view can't be opened by URL either. It's a demo switch, not a login: anyone can turn it on.
 - **Night mode** (lightbulb). A dark navy version of the brand, with a lightened logo. Streamlit can't switch its own theme from code, so night mode is an extra style sheet in `app/lib.py`; it resets on a browser refresh.
 
 | Page | What it shows |
@@ -162,7 +162,7 @@ To rebuild the bundle after retraining (needs the full pipeline): `cd src && pyt
 pytest tests/
 ```
 
-106 tests: letter guardrail rules (19), letter audit (10, replaying saved Claude answers for one real and four deliberately broken letters), AI Analyst (24: SQL safety, the agent loop with a scripted client, off-topic handling, follow-up sources, and the ten test questions, scope probes and a follow-up conversation graded from recorded runs), value formatting (17), path to approval (6), fairness metrics (5), personas (5) and app smoke tests that run every page, the cutoff slider, the cached letters and their audits, the fairness audit, the Personas tab, the AI Analyst's question and off-topic limits, which pages each view can open, and night mode (20). No API calls.
+110 tests: letter guardrail rules (19), letter audit (10, replaying saved Claude answers for one real and four deliberately broken letters), AI Analyst (24: SQL safety, the agent loop with a scripted client, off-topic handling, follow-up sources, and the ten test questions, scope probes and a follow-up conversation graded from recorded runs), value formatting (17), path to approval (6), fairness metrics (5), personas (5) and app smoke tests that run every page, the cutoff slider, the cached letters and their audits, the fairness audit, the Personas tab, the AI Analyst's question and off-topic limits, which pages each view can open, that AI costs show in the manager view only, and night mode (24). No API calls.
 
 ## Limitations
 

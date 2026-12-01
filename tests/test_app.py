@@ -113,3 +113,17 @@ def test_night_mode_swaps_the_logo_and_adds_night_styles():
     at.toggle(key="night").set_value(True).run()
     assert not at.exception
     assert any("color-scheme: dark" in m.value for m in at.markdown), "night style sheet not added"
+
+
+@pytest.mark.parametrize("page", ["views/2_Applicant_Review.py", "views/4_AI_Analyst.py"])
+@pytest.mark.parametrize("manager", [False, True])
+def test_ai_cost_is_shown_to_managers_only(page, manager):
+    at = AppTest.from_file(str(APP / page), default_timeout=180)
+    at.session_state["manager"] = manager
+    at.run()
+    assert not at.exception
+    captions = " ".join(c.value for c in [*at.caption, *at.sidebar.caption])
+    if page.endswith("AI_Analyst.py"):
+        assert ("Spent this session" in captions) == manager
+    else:
+        assert ("$" in captions) == manager, "letter or audit cost shown to the wrong view"

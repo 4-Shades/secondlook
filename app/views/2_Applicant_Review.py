@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from lib import (BRAND, DECISION_STYLE, LINE, L, P, api_key_available, decision_badge, explain_applicant, footer, load_applicants,
+from lib import (BRAND, DECISION_STYLE, LINE, L, P, api_key_available, is_manager, decision_badge, explain_applicant, footer, load_applicants,
                  load_audits, load_letters, load_model, money, page_setup, path_for, score_applicants)
 
 page_setup("Applicant Review")
@@ -160,8 +160,8 @@ if letter:
         from lib import label_of
         st.markdown("**Reasons cited**  \n" + ("\n".join(f"- {label_of(c)}" for c in letter["reasons_cited"]) or "none (approval)"))
         st.markdown("**Strengths cited**  \n" + "\n".join(f"- {label_of(c)}" for c in letter["strengths_cited"]))
-        st.caption(f"Drafted by {letter['model']} · prompt {letter['prompt_version']} · {letter['attempts']} attempt(s) · "
-                   f"${letter['cost_usd']:.5f}")
+        st.caption(f"Drafted by {letter['model']} · prompt {letter['prompt_version']} · {letter['attempts']} attempt(s)"
+                   + (f" · ${letter['cost_usd']:.5f}" if is_manager() else ""))
         st.download_button("Download letter (.txt)", f"Subject: {letter['subject']}\n\n{letter['body']}", file_name=f"letter_{sid}.txt")
 
     # ------------------------------------------------------------ independent audit
@@ -192,7 +192,7 @@ if letter:
                                         "Verdict": c["verdict"]} for c in audit["claims"]]),
                          hide_index=True, use_container_width=True)
         st.caption(f"Claude reads only the letter and lists its claims, a second call matches them to the fact sheet, and Python "
-                   f"checks direction and numbers. Tone note: {t['note']} · Audit cost ${audit['cost_usd']:.5f}. "
+                   f"checks direction and numbers. Tone note: {t['note']}" + (f" · Audit cost ${audit['cost_usd']:.5f}" if is_manager() else "") + ". "
                    "The audit can be wrong (about half of its flags were real problems in our test), so treat a flag as "
                    "a prompt to re-read, not a verdict.")
 
