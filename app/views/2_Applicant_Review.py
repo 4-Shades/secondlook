@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from lib import (BRAND, DECISION_STYLE, L, P, api_key_available, decision_badge, explain_applicant, footer, load_applicants,
+from lib import (BRAND, DECISION_STYLE, LINE, L, P, api_key_available, decision_badge, explain_applicant, footer, load_applicants,
                  load_audits, load_letters, load_model, money, page_setup, path_for, score_applicants)
 
 page_setup("Applicant Review")
@@ -67,7 +67,7 @@ with left:
     names = [f"{l} = {v}{' (sensitive)' if c == 'sensitive' else ''}" for l, v, c in zip(top["label"], top["value"], top["category"])]
     fig = go.Figure(go.Bar(x=top["shap"], y=names, orientation="h",
                            marker_color=[BRAND["red"] if s > 0 else BRAND["teal"] for s in top["shap"]]))
-    fig.add_vline(x=0, line_color=BRAND["navy"])
+    fig.add_vline(x=0, line_color=LINE)
     fig.update_layout(height=460, margin=dict(t=10, l=10), xaxis_title="Red raises risk, teal lowers it")
     st.plotly_chart(fig, use_container_width=True)
     st.caption("Each bar is one factor's contribution to this applicant's score (SHAP). They add up exactly to the model's output. "

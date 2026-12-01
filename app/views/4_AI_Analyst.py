@@ -3,11 +3,11 @@ import json
 
 import streamlit as st
 
-from lib import STATIC, api_key_available, footer, load_applicants, load_model, page_setup
+from lib import api_key_available, logo, footer, load_applicants, load_model, page_setup
 from secondlook import agent as A
 
 page_setup("AI Analyst")
-AVATAR = {"assistant": str(STATIC / "logo_icon.png"), "user": ":material/person:"}
+AVATAR = {"assistant": logo("icon"), "user": ":material/person:"}
 
 MAX_QUESTIONS = 10                 # per session, to protect the public API key
 MAX_OFF_TOPIC = 2                  # unrelated messages allowed (with a warning); the next one closes the chat
